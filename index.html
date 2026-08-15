@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upside BD</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: var(--tg-theme-bg-color, #ffffff);
+      color: var(--tg-theme-text-color, #111111);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 52px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 24px;
+      line-height: 1.5;
+      opacity: .75;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--tg-theme-button-color, #2481cc);
+      color: var(--tg-theme-button-text-color, #ffffff);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(.98);
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 14px;
+      opacity: .75;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="logo">🎬</div>
+    <h1>Upside BD</h1>
+    <p>Watch the advertisement to unlock your video.</p>
+
+    <button id="getVideo">🔓 Get Video</button>
+
+    <div id="status"></div>
+  </main>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+
+    tg.ready();
+    tg.expand();
+
+    const button = document.getElementById("getVideo");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", () => {
+      status.textContent = "Monetag rewarded ad will be connected here.";
+    });
+
+    // Monetag Rewarded Interstitial code will be added here
+    // after you create the ad zone in your Monetag dashboard.
+  </script>
+</body>
+</html>
