@@ -90,8 +90,23 @@
     const status = document.getElementById("status");
 
     button.addEventListener("click", () => {
-      status.textContent = "Monetag rewarded ad will be connected here.";
-    });
+
+  status.textContent = "Advertisement loading...";
+
+  show_11580115().then(() => {
+
+    status.textContent = "✅ Advertisement completed!";
+
+    window.location.href =
+      "https://t.me/UpsideBD_bot?start=BQADAQADdxMAAsFEyUcPV-tPJM3yCRYE";
+
+  }).catch(() => {
+
+    status.textContent = "Please try again.";
+
+  });
+
+});
 
     // Monetag Rewarded Interstitial code will be added here
     // after you create the ad zone in your Monetag dashboard.
