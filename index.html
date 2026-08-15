@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src='//libtl.com/sdk.js' data-zone='11580115' data-sdk='show_11580115'></script>
+  <script src="//libtl.com/sdk.js" data-zone="11580115" data-sdk="show_11580115"></script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Upside BD</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -42,7 +46,7 @@
     p {
       margin: 0 0 24px;
       line-height: 1.5;
-      opacity: .75;
+      opacity: 0.75;
     }
 
     button {
@@ -57,30 +61,41 @@
       cursor: pointer;
     }
 
-    button:active {
-      transform: scale(.98);
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     #status {
       margin-top: 16px;
       font-size: 14px;
-      opacity: .75;
+      opacity: 0.75;
     }
   </style>
 </head>
 
 <body>
-  <main class="card">
-    <div class="logo">🎬</div>
-    <h1>Upside BD</h1>
-    <p>Watch the advertisement to unlock your video.</p>
 
-    <button id="getVideo">🔓 Get Video</button>
+  <main class="card">
+
+    <div class="logo">🎬</div>
+
+    <h1>Upside BD</h1>
+
+    <p>
+      Watch the advertisement to unlock your video.
+    </p>
+
+    <button id="getVideo">
+      🔓 Get Video
+    </button>
 
     <div id="status"></div>
+
   </main>
 
   <script>
+
     const tg = window.Telegram.WebApp;
 
     tg.ready();
@@ -89,27 +104,32 @@
     const button = document.getElementById("getVideo");
     const status = document.getElementById("status");
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
 
-  status.textContent = "Advertisement loading...";
+      button.disabled = true;
 
-  show_11580115().then(() => {
+      status.textContent = "Advertisement loading...";
 
-    status.textContent = "✅ Advertisement completed!";
+      try {
 
-    window.location.href =
-      "https://t.me/UpsideBD_bot?start=BQADAQADdxMAAsFEyUcPV-tPJM3yCRYE";
+        await show_11580115();
 
-  }).catch(() => {
+        status.textContent = "✅ Advertisement completed!";
 
-    status.textContent = "Please try again.";
+        window.location.href =
+          "https://t.me/UpsideBD_bot?start=BQADAQADdxMAAsFEyUcPV-tPJM3yCRYE";
 
-  });
+      } catch (error) {
 
-});
+        status.textContent = "Advertisement could not be completed. Please try again.";
 
-    // Monetag Rewarded Interstitial code will be added here
-    // after you create the ad zone in your Monetag dashboard.
+        button.disabled = false;
+
+      }
+
+    });
+
   </script>
+
 </body>
 </html>
